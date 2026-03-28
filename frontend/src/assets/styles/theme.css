@@ -1,0 +1,204 @@
+/* IntruDeteX Theme - Pink, Violet, Blue */
+:root {
+  /* Primary Colors */
+  --main-bg: #f8e6f8;
+  --accent-bg: #eaf0fb;
+  --deep-pink: #ee0979;
+  --lavender: #a770ef;
+  --blue: #43c6ac;
+  --text-main: #232946;
+  --text-light: #6b7280;
+  
+  /* Gradients */
+  --gradient-primary: linear-gradient(90deg, #ee0979 0%, #a770ef 100%);
+  --gradient-secondary: linear-gradient(90deg, #a770ef 0%, #43c6ac 100%);
+  --gradient-accent: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  
+  /* Status Colors */
+  --danger-red: #ef4444;
+  --warning-orange: #f59e0b;
+  --success-green: #10b981;
+  
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(174, 113, 239, 0.08);
+  --shadow-md: 0 4px 16px rgba(174, 113, 239, 0.12);
+  --shadow-lg: 0 6px 30px rgba(174, 113, 239, 0.16);
+  
+  /* Border Radius */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+}
+
+/* Global Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', sans-serif;
+  background: linear-gradient(135deg, var(--main-bg), var(--accent-bg));
+  color: var(--text-main);
+  min-height: 100vh;
+}
+
+/* Card Styles */
+.card {
+  background: white;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  border: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Button Styles */
+.btn-primary {
+  background: var(--gradient-primary) !important;
+  border: none !important;
+  border-radius: var(--radius-md);
+  padding: 12px 32px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  color: white !important;
+}
+
+.btn-primary:hover {
+  background: var(--gradient-secondary) !important;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+  background: var(--gradient-secondary) !important;
+  border: none !important;
+  border-radius: var(--radius-md);
+  padding: 12px 32px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  color: white !important;
+}
+
+.btn-secondary:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+/* Badge Styles */
+.badge-high {
+  background: var(--danger-red);
+  color: white;
+}
+
+.badge-medium {
+  background: var(--warning-orange);
+  color: white;
+}
+
+.badge-low {
+  background: var(--blue);
+  color: white;
+}
+
+/* Gradient Text */
+.gradient-text {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* Loading States */
+.loading-spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+}
+
+.loading-message {
+  margin-top: 16px;
+  color: var(--text-light);
+  font-weight: 600;
+}
+
+/* Status Indicators */
+.status-indicator {
+  display: flex;
+  align-items: center;
+  padding: 16px 24px;
+  background: white;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  width: fit-content;
+}
+
+.status-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  margin-right: 12px;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.status-indicator.active .status-dot {
+  background: var(--success-green);
+}
+
+.status-indicator.inactive .status-dot {
+  background: var(--text-light);
+}
+
+/* Form Controls */
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--lavender);
+  box-shadow: 0 0 0 0.2rem rgba(167, 112, 239, 0.25);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .btn-primary,
+  .btn-secondary {
+    padding: 10px 24px;
+    font-size: 14px;
+  }
+}

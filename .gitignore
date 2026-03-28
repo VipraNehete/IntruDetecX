@@ -1,0 +1,11 @@
+# Large files
+backend/data/
+backend/models/
+*.csv
+*.npy
+*.pkl
+
+# Python
+__pycache__/
+venv/
+.env
